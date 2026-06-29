@@ -11,7 +11,7 @@ struct CategoryDetailView: View {
 
     private var assets: [PHAsset] {
         appViewModel.categoryService.categorized
-            .first(where: { .category == category })?.assets ?? []
+            .first(where: { $0.category == category })?.assets ?? []
     }
 
     var body: some View {
@@ -59,7 +59,7 @@ struct CategoryDetailView: View {
                 }
             }
         }
-        .alert("Delete \(selectedIds.count) items?", isPresented: ) {
+        .alert("Delete \(selectedIds.count) items?", isPresented: $showDeleteConfirmation) {
             Button("Cancel", role: .cancel) { }
             Button("Delete", role: .destructive) {
                 Task {
